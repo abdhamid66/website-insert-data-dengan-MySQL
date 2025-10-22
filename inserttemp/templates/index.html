@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>insert new record</title>
+</head>
+<body>
+    <h1>Memasukan Record Baru</h1>
+    <h2>Tabel Pegawai</h2>
+    <hr>
+    <from method="POST">
+        {% csrf_token %}
+        Employee Name: <input typr="text" placeholder="Enter Employee Name" name="empname" required autocomplete="off" /><br/>
+        Email: <input typr="text" placeholder="Enter Email" name="email" required /><br/>
+        Country: <input typr="text" placeholder="Enter Country Name" name="country" required/><br/>
+        <input type="submit" value="insert record"/>
+        {% if messages %}
+        {% for message in messages %}
+        <h2 style="color:green;">{{message}}</h2>
+        {% endfor %}
+        {% endif %}
+    </from>
+</body>
+</html>
